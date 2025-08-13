@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Pesan Untuk Adahh 💖</title>
+
+<!-- Font Bubble -->
+<link href="https://fonts.googleapis.com/css2?family=Bubblegum+Sans&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Bubblegum Sans', cursive;
+        text-align: center;
+        background-color: #1a1a1a;
+        background-image: url('background.png'); /* Ganti background lucu */
+        background-size: cover;
+        background-position: center;
+        color: white;
+        overflow-x: hidden;
+        min-height: 100vh;
+        padding-bottom: 80px;
+    }
+    h1 {
+        font-size: 32px;
+        margin-top: 20px;
+        animation: bounce 1.5s infinite;
+    }
+    #message {
+        font-size: 20px;
+        max-width: 80%;
+        margin: auto;
+        background: rgba(255, 192, 203, 0.2);
+        padding: 10px;
+        border-radius: 12px;
+        margin-top: 15px;
+        text-align: left;
+        white-space: pre-line;
+    }
+    .wa-button {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background-color: #25D366;
+        color: white;
+        padding: 12px 18px;
+        border-radius: 50px;
+        font-size: 18px;
+        text-decoration: none;
+        box-shadow: 0 0 10px #25D366;
+        animation: pulse 1.5s infinite;
+        z-index: 999;
+    }
+    canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        z-index: -1;
+    }
+    @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+    }
+    @keyframes pulse {
+        0% { box-shadow: 0 0 10px #25D366; }
+        50% { box-shadow: 0 0 20px #25D366; }
+        100% { box-shadow: 0 0 10px #25D366; }
+    }
+</style>
+</head>
+<body>
+
+<!-- Musik -->
+<audio autoplay loop>
+    <source src="musik.mp3" type="audio/mpeg"> <!-- Ganti file musik -->
+</audio>
+
+<!-- Efek Partikel -->
+<canvas id="particles"></canvas>
+
+<!-- Judul -->
+<h1>✨Asalamualaikum Adahh💖</h1>
+
+<!-- Efek Mengetik -->
+<div id="message"></div>
+
+<!-- Tombol WA -->
+<a href="https://wa.me/6285759000696?text=Hai%20Revann%2C%20aku%20udah%20baca%20pesan%20kamu%20dan%20makasih%20banyak%20yaa%20🥰" class="wa-button">💬 Chat Aku</a> <!-- Ganti nomor WA & teks -->
+
+<script>
+// Pesan yang akan diketik (akan menyusun ke bawah)
+const messages = [
+    "Adahh, aku minta maaf kalau ada salah yaa... 🥺",
+    "Makasihh buat semuanyaa, makasih kamu udah\nmau support akuu.(geer amatt sii akuu😅).",
+    "Adahh Kamu itu cantiikk, kamu hebatt, kamu baikk, dan kamuu lucuu🥰💖pokoknya kamuu spesial dehh😇\n(kamunya aja yang nggak nyadarr🙄).",
+    "Pesan aku, jangan keseringan marah-marah\nplisss🥺",
+    "jangan cuek cuek amattt🥹, kaloo marahh bilang\najaa yaa...",
+    "Tetep semangat dalam memperbaiki diri yahhh,",
+    "akuu yakinn kalo kamu pasti bisa jadi yang terbaik\nuntuk diri kamu sendirii☺️",
+    "Kalo kamu ada sesuatu hal yang mau diceritakan\nbisa cerita ke aku ajaa kalo kamu mau,",
+    "aku siap jadi pendengar cerita kamu kok🤗",
+    "Jangan gampang nyerahh yaa!!🔥🔥",
+    "akuu mauu kamu jadi salah satuu temen aku yang sukses dimasa depan nantii🥳",
+    "Semangat terus yaa!✨",
+    "Be yourself and give your best Adahh❤️‍🩹🤍",
+];
+
+let messageIndex = 0;
+let charIndex = 0;
+const typingSpeed = 60;
+const messageElement = document.getElementById("message");
+
+function typeMessage() {
+    if (messageIndex < messages.length) {
+        if (charIndex < messages[messageIndex].length) {
+            messageElement.innerHTML += messages[messageIndex].charAt(charIndex);
+            charIndex++;
+            setTimeout(typeMessage, typingSpeed);
+        } else {
+            messageElement.innerHTML += "\n"; // Pindah baris
+            messageIndex++;
+            charIndex = 0;
+            setTimeout(typeMessage, 500);
+        }
+    }
+}
+typeMessage();
+
+// Efek partikel love & bintang
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const particlesArray = [];
+const shapes = ["❤️", "⭐"];
+
+class Particle {
+    constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = -20;
+        this.size = Math.random() * 20 + 20;
+        this.speed = Math.random() * 1 + 0.5;
+        this.shape = shapes[Math.floor(Math.random() * shapes.length)];
+    }
+    update() {
+        this.y += this.speed;
+        if (this.y > canvas.height) {
+            this.x = Math.random() * canvas.width;
+            this.y = -20;
+        }
+    }
+    draw() {
+        ctx.font = `${this.size}px Arial`;
+        ctx.fillText(this.shape, this.x, this.y);
+    }
+}
+
+function initParticles() {
+    for (let i = 0; i < 30; i++) {
+        particlesArray.push(new Particle());
+    }
+}
+function animateParticles() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particlesArray.forEach(particle => {
+        particle.update();
+        particle.draw();
+    });
+    requestAnimationFrame(animateParticles);
+}
+initParticles();
+animateParticles();
+
+window.addEventListener("resize", () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+});
+</script>
+</body>
+</html>
